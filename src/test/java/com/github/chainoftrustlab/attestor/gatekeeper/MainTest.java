@@ -44,7 +44,7 @@ class MainTest {
         issues("gatekeeper", Examples.imageApproved());
 
         // when
-        var actual = Main.run(stub.context(Command.APPROVE, "gatekeeper").config(), stub.time());
+        var actual = Main.run(stub.context(Command.APPROVE, "gatekeeper.verified").config(), stub.time());
 
         // then
         then(actual.credential()).isEqualTo(Examples.imageApproved());

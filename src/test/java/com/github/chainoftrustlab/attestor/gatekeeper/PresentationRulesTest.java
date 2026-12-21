@@ -101,7 +101,7 @@ class PresentationRulesTest {
 
                 Arguments.of("no Release Custodian credential", remove(1), "true", NO_CUSTODIAN),
                 Arguments.of("custodian from another organization", set(CUSTODIAN_ROLE_AT, "issuer", OTHER), "true", NO_CUSTODIAN),
-                Arguments.of("custodian for another repository", set(CUSTODIAN_ROLE_AT + subject, "scope", "https://github.com/other/repo"), "true",
+                Arguments.of("custodian for another repository", set(CUSTODIAN_ROLE_AT + subject, "scope", "https://github.com/chain-of-trust-lab/app-peer"), "true",
                         NO_CUSTODIAN),
                 Arguments.of("custodian of another agent", set(CUSTODIAN_ROLE_AT + subject, "id", OTHER), "true", NO_CUSTODIAN),
 
@@ -122,7 +122,7 @@ class PresentationRulesTest {
                 Arguments.of("repository's role signed by someone else", set(REPOSITORY_ROLE_AT + "/proof", "verificationMethod", otherSigner),
                         "true", NO_REPOSITORY_ROLE),
                 Arguments.of("repository's role is another role", set(REPOSITORY_ROLE_AT + subject, "role", "Builder"), "true", NO_REPOSITORY_ROLE),
-                Arguments.of("repository's role for another repository", set(REPOSITORY_ROLE_AT + subject, "scope", "https://github.com/other/repo"),
+                Arguments.of("repository's role for another repository", set(REPOSITORY_ROLE_AT + subject, "scope", "https://github.com/chain-of-trust-lab/app-peer"),
                         "true", NO_REPOSITORY_ROLE)
         );
     }
