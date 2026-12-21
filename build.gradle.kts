@@ -19,7 +19,6 @@ dependencyLocking {
 
 repositories {
     mavenCentral()
-    // our packages come only from GitHub Packages: Maven Central is never asked for them
     exclusiveContent {
         forRepositories(
             *listOf("attestor-core", "acapy-client").map { name ->
