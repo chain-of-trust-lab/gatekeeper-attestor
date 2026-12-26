@@ -29,7 +29,7 @@ class MainTest {
         stub.close();
     }
 
-    @DisplayName("T1. GIVEN a published image of the run, WHEN approve, THEN the gatekeeper's agent checks it and offers Deployment authorized")
+    @DisplayName("T1. GIVEN a published image of the run, WHEN authorize, THEN the gatekeeper's agent checks it and offers Deployment authorized")
     @Test
     void test1() {
         // given
@@ -44,7 +44,7 @@ class MainTest {
         issues("gatekeeper", Examples.deploymentAuthorized());
 
         // when
-        var actual = Main.run(stub.context(Command.APPROVE, "gatekeeper.verified").config(), stub.time());
+        var actual = Main.run(stub.context(Command.DEPLOYMENT_AUTHORIZED, "gatekeeper.verified").config(), stub.time());
 
         // then
         then(actual.credential()).isEqualTo(Examples.deploymentAuthorized());

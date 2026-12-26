@@ -14,7 +14,7 @@ credentials follow [provenance/v1](https://chain-of-trust-lab.github.io/contexts
 ## What it checks
 
 gatekeeper-attestor asks the repository agent for the run's Image published credential. repository-controller shows that
-credential to the Gatekeeper only while it is the run's last credential. Before it approves, it checks the following:
+credential to the Gatekeeper only while it is the run's last credential. Before it issues the credential, it checks the following:
 
 1. ACA-Py verified the presentation, and the repository agent signed it.
 2. The presentation holds exactly one Image published credential. That credential is of this run, is about an

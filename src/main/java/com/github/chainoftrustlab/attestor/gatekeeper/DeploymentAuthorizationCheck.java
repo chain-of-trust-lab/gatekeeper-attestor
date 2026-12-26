@@ -3,7 +3,7 @@ package com.github.chainoftrustlab.attestor.gatekeeper;
 import com.github.chainoftrustlab.attestor.core.attest.Progress;
 import com.github.chainoftrustlab.attestor.core.domain.CredentialType;
 
-public enum ApprovalCheck {
+public enum DeploymentAuthorizationCheck {
     INSTANCE;
 
     private static final CredentialType TYPE = CredentialType.IMAGE_PUBLISHED;

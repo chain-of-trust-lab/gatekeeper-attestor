@@ -6,7 +6,7 @@ import com.github.chainoftrustlab.attestor.core.attest.ProvenanceCredentials;
 import com.github.chainoftrustlab.attestor.core.domain.CredentialType;
 import java.time.Instant;
 
-public enum Approval {
+public enum DeploymentAuthorization {
     INSTANCE;
 
     public Progress.Issued run(Progress.Verified verified) {

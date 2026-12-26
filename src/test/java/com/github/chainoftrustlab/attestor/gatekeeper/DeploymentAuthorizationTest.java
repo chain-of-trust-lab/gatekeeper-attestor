@@ -16,17 +16,17 @@ import org.junit.jupiter.api.Test;
 import static com.github.chainoftrustlab.acapy.support.Json.obj;
 import static org.assertj.core.api.BDDAssertions.then;
 
-@DisplayName("UT. ApprovalTest.")
-class ApprovalTest {
+@DisplayName("UT. DeploymentAuthorizationTest.")
+class DeploymentAuthorizationTest {
     private final Stub stub = new Stub();
-    private final Approval target = Approval.INSTANCE;
+    private final DeploymentAuthorization target = DeploymentAuthorization.INSTANCE;
 
     @AfterEach
     void close() {
         stub.close();
     }
 
-    @DisplayName("T1. GIVEN the checked Image published example, WHEN run, THEN offers a Deployment authorized like the example, linked by its digest")
+    @DisplayName("T1. GIVEN the checked Image published example, WHEN run, THEN offers the example Deployment authorized, linked by its digest")
     @Test
     void test1() {
         // given
@@ -36,7 +36,7 @@ class ApprovalTest {
                 "state", "done",
                 "by_format", obj("cred_issue", obj("ld_proof", signed))
         )).toString()));
-        var started = stub.started(Command.APPROVE, "gatekeeper", Examples.GATEKEEPER, Examples.REPOSITORY_AGENT);
+        var started = stub.started(Command.DEPLOYMENT_AUTHORIZED, "gatekeeper", Examples.GATEKEEPER, Examples.REPOSITORY_AGENT);
         var verified = new Progress.Verified(new Progress.RunFound(started, Examples.RUN), Examples.imagePublished());
 
         // when

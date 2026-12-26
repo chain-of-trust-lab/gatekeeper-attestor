@@ -111,6 +111,6 @@ class PresentationRequestTest {
     }
 
     private Progress.Started started() {
-        return stub.started(Command.APPROVE, "gatekeeper", Examples.GATEKEEPER, Examples.REPOSITORY_AGENT);
+        return stub.started(Command.DEPLOYMENT_AUTHORIZED, "gatekeeper", Examples.GATEKEEPER, Examples.REPOSITORY_AGENT);
     }
 }

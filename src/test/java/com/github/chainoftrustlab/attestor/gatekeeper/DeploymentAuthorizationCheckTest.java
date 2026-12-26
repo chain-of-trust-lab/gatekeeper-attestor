@@ -12,14 +12,14 @@ import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.BDDAssertions.catchThrowableOfType;
 import static org.assertj.core.api.BDDAssertions.then;
 
-@DisplayName("UT. ApprovalCheckTest.")
-class ApprovalCheckTest {
+@DisplayName("UT. DeploymentAuthorizationCheckTest.")
+class DeploymentAuthorizationCheckTest {
     private static final String SEND_REQUEST = "/present-proof-2.0/send-request";
     private static final String RECORD = "/present-proof-2.0/records/p1";
     private static final String VERIFY = "/present-proof-2.0/records/p1/verify-presentation";
 
     private final Stub stub = new Stub();
-    private final ApprovalCheck target = ApprovalCheck.INSTANCE;
+    private final DeploymentAuthorizationCheck target = DeploymentAuthorizationCheck.INSTANCE;
 
     @AfterEach
     void close() {
@@ -65,7 +65,7 @@ class ApprovalCheckTest {
     }
 
     private Progress.RunFound found() {
-        var started = stub.started(Command.APPROVE, "gatekeeper", Examples.GATEKEEPER, Examples.REPOSITORY_AGENT);
+        var started = stub.started(Command.DEPLOYMENT_AUTHORIZED, "gatekeeper", Examples.GATEKEEPER, Examples.REPOSITORY_AGENT);
         return new Progress.RunFound(started, Examples.RUN);
     }
 }

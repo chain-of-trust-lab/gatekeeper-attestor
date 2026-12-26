@@ -16,7 +16,7 @@ public final class Main {
 
     static void main(String[] args) {
         try {
-            run(Config.read(Command.APPROVE, args, System.in, System.getenv()), Wait.Time.SYSTEM);
+            run(Config.read(Command.DEPLOYMENT_AUTHORIZED, args, System.in, System.getenv()), Wait.Time.SYSTEM);
         } catch (Fail | PresentationFail | AcaPyFail e) {
             System.err.printf("ERROR: %s%n", e.getMessage());
             System.exit(1);
@@ -28,8 +28,8 @@ public final class Main {
         return start
                 .andThen(Startup.INSTANCE::run)
                 .andThen(RunLookup.INSTANCE::run)
-                .andThen(ApprovalCheck.INSTANCE::run)
-                .andThen(Approval.INSTANCE::run)
+                .andThen(DeploymentAuthorizationCheck.INSTANCE::run)
+                .andThen(DeploymentAuthorization.INSTANCE::run)
                 .apply(config);
     }
 }
