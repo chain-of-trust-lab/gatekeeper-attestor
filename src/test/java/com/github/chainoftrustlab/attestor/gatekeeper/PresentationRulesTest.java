@@ -29,6 +29,7 @@ class PresentationRulesTest {
     private static final CredentialType TYPE = CredentialType.IMAGE_PUBLISHED;
     private static final String ISSUER = "did:sov:V5DGpzpvif9S9ur4R5HtD6";
     private static final String OTHER = "did:sov:Other111111111111111111";
+    private static final String OTHER_REPOSITORY = "https://github.com/chain-of-trust-lab/app-peer";
 
     private static final String NO_CUSTODIAN = """
             the presentation holds no ReleaseCustodian role credential from %s for the repository agent %s \
@@ -103,7 +104,7 @@ class PresentationRulesTest {
 
                 Arguments.of("no Release Custodian credential", remove(1), "true", NO_CUSTODIAN),
                 Arguments.of("custodian from another organization", set(CUSTODIAN_ROLE_AT, "issuer", OTHER), "true", NO_CUSTODIAN),
-                Arguments.of("custodian for another repository", set(CUSTODIAN_ROLE_AT + subject, "scope", "https://github.com/chain-of-trust-lab/app-peer"), "true",
+                Arguments.of("custodian for another repository", set(CUSTODIAN_ROLE_AT + subject, "scope", OTHER_REPOSITORY), "true",
                         NO_CUSTODIAN),
                 Arguments.of("custodian of another agent", set(CUSTODIAN_ROLE_AT + subject, "id", OTHER), "true", NO_CUSTODIAN),
 
@@ -124,7 +125,7 @@ class PresentationRulesTest {
                 Arguments.of("repository's role signed by someone else", set(REPOSITORY_ROLE_AT + "/proof", "verificationMethod", otherSigner),
                         "true", NO_REPOSITORY_ROLE),
                 Arguments.of("repository's role is another role", set(REPOSITORY_ROLE_AT + subject, "role", "Builder"), "true", NO_REPOSITORY_ROLE),
-                Arguments.of("repository's role for another repository", set(REPOSITORY_ROLE_AT + subject, "scope", "https://github.com/chain-of-trust-lab/app-peer"),
+                Arguments.of("repository's role for another repository", set(REPOSITORY_ROLE_AT + subject, "scope", OTHER_REPOSITORY),
                         "true", NO_REPOSITORY_ROLE)
         );
     }
