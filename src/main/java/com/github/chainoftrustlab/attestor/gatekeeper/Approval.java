@@ -13,10 +13,10 @@ public enum Approval {
         var found = verified.found();
         var started = found.started();
         var imagePublished = verified.predecessor();
-        var artifact = imagePublished.path("credentialSubject");
-        System.out.printf("approving %s (%s) for Production%n", artifact.path("name").asText(), artifact.path("digest").asText());
-        var credential = ProvenanceCredentials.INSTANCE.imageApproved(started.self(), found.run(), imagePublished, Instant.now());
+        var artifact = imagePublished.at("/credentialSubject/artifact");
+        System.out.printf("authorizing the deployment of %s (%s) to Production%n", artifact.path("id").asText(), artifact.path("digest").asText());
+        var credential = ProvenanceCredentials.INSTANCE.deploymentAuthorized(started.self(), found.run(), imagePublished, Instant.now());
 
-        return CredentialOffer.INSTANCE.run(started, CredentialType.IMAGE_APPROVED, found.run(), credential);
+        return CredentialOffer.INSTANCE.run(started, CredentialType.DEPLOYMENT_AUTHORIZED, found.run(), credential);
     }
 }

@@ -89,15 +89,17 @@ class PresentationRulesTest {
                         "ACA-Py did not verify the presentation (verified: false)"),
                 Arguments.of("signed by another agent than the repository agent", set("/proof", "verificationMethod", otherSigner), "true",
                         "the presentation is signed by %s, not by the repository agent %s".formatted(OTHER, Examples.REPOSITORY_AGENT.sov())),
-                Arguments.of("a credential of another run", set(CREDENTIAL_AT + subject, "pipelineRun", otherRun.json()), "true",
-                        "the credential names another pipeline run: %s, this run is %s".formatted(otherRun.json(), Examples.RUN.json())),
-                Arguments.of("the step of another type", set(CREDENTIAL_AT + subject, "step", "test-image"), "true",
-                        "the credential records the step test-image, not publish-image"),
+                Arguments.of("a credential of another run", set(CREDENTIAL_AT + subject, "pipeline", otherRun.json(TYPE)), "true",
+                        "the credential names another pipeline run: %s, this run is %s".formatted(otherRun.location(), Examples.RUN.location())),
+                Arguments.of("the step of another type", set(CREDENTIAL_AT + subject, "name", "Image tested"), "true",
+                        "the credential is the step Image tested, not Image published"),
+                Arguments.of("the job of another step", set(CREDENTIAL_AT + subject + "/pipeline/job", "id", "test_image"), "true",
+                        "the credential was issued by the job test_image, not by publish_image"),
                 Arguments.of("signed by another agent than its issuer", set(CREDENTIAL_AT + "/proof", "verificationMethod", otherSigner), "true",
                         "the credential is signed by %s, not by its issuer %s".formatted(OTHER, ISSUER)),
-                Arguments.of("published somewhere else than its digest", set(CREDENTIAL_AT + subject, "digest", otherDigest), "true",
+                Arguments.of("published somewhere else than its digest", set(CREDENTIAL_AT + subject + "/artifact", "digest", otherDigest), "true",
                         "the location %s is not the image by its digest, ghcr.io/chain-of-trust-lab/rest-api@%s"
-                                .formatted(Examples.imagePublished().at("/credentialSubject/location").asText(), otherDigest)),
+                                .formatted(Examples.imagePublished().at("/credentialSubject/artifact/location").asText(), otherDigest)),
 
                 Arguments.of("no Release Custodian credential", remove(1), "true", NO_CUSTODIAN),
                 Arguments.of("custodian from another organization", set(CUSTODIAN_ROLE_AT, "issuer", OTHER), "true", NO_CUSTODIAN),
@@ -138,7 +140,7 @@ class PresentationRulesTest {
         var actual = catchThrowableOfType(PresentationFail.class, () -> target.check(record(vp, "true"), TYPE));
 
         // then
-        var problems = List.of("expected one ImagePublishedCredential, got 0 provenance credentials");
+        var problems = List.of("expected one ImagePublished, got 0 provenance credentials");
         var expected = PresentationFail.ofPresentationRejected(TYPE.term(), problems);
         then(actual).hasMessage(expected.getMessage());
     }

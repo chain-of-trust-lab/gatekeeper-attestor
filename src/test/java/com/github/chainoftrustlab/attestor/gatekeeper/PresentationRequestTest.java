@@ -52,8 +52,8 @@ class PresentationRequestTest {
         then(descriptors).extracting(d -> d.path("id").asText()).containsExactly("provenance", "roles");
         then(descriptors).allSatisfy(d -> then(d.at("/constraints/fields").size()).isPositive());
         then(descriptors.getFirst().at("/schema/0/uri").asText())
-                .isEqualTo("https://chain-of-trust-lab.github.io/contexts/provenance/v1#ImagePublishedCredential");
-        then(descriptors.getFirst().at("/constraints/fields/0/filter/const").asText()).isEqualTo(Examples.RUN.id());
+                .isEqualTo("https://chain-of-trust-lab.github.io/contexts/provenance/v1#ImagePublished");
+        then(descriptors.getFirst().at("/constraints/fields/0/filter/const").asText()).isEqualTo(Examples.RUN.location());
     }
 
     @DisplayName("T2. GIVEN repository-controller refuses to present, WHEN run, THEN fails with its reason")
@@ -67,7 +67,7 @@ class PresentationRequestTest {
         var actual = catchThrowableOfType(PresentationFail.class, () -> target.run(started(), TYPE, Examples.RUN));
 
         // then
-        var expected = PresentationFail.ofNoPresentation("ImagePublishedCredential", Examples.RUN.id(), "the verifier's roles [] may not receive it");
+        var expected = PresentationFail.ofNoPresentation("ImagePublished", Examples.RUN.location(), "the verifier's roles [] may not receive it");
         then(actual).hasMessage(expected.getMessage());
         then(stub.calls("gatekeeper", "POST", VERIFY)).isEmpty();
     }
@@ -84,7 +84,7 @@ class PresentationRequestTest {
         var actual = catchThrowableOfType(PresentationFail.class, () -> target.run(started(), TYPE, Examples.RUN));
 
         // then
-        var expected = PresentationFail.ofNoPresentation("ImagePublishedCredential", Examples.RUN.id(), "no answer within 180s");
+        var expected = PresentationFail.ofNoPresentation("ImagePublished", Examples.RUN.location(), "no answer within 180s");
         then(actual).hasMessage(expected.getMessage());
         then(stub.calls("gatekeeper", "DELETE", RECORD)).hasSize(1);
     }

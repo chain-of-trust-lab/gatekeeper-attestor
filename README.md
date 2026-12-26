@@ -1,12 +1,12 @@
 # gatekeeper-attestor
 
-gatekeeper-attestor issues Image approved for the Gatekeeper. It is part of the master thesis "Enhancing Software Supply
+gatekeeper-attestor issues Deployment authorized for the Gatekeeper. It is part of the master thesis "Enhancing Software Supply
 Chain Security Through Verifiable Identity Chains and Impersonation Prevention" at TU Berlin. This is a proof of
 concept, not production.
 
-Image approved approves the run's image for Production, after the Gatekeeper checks the run's Image published. The
-Delivery Pipeline of [app-verified](https://github.com/chain-of-trust-lab/app-verified) and
-[app-peer](https://github.com/chain-of-trust-lab/app-peer) waits for it in Deploy, for up to 4 hours.
+Deployment authorized authorizes the deployment of the run's image to Production, after the Gatekeeper checks the run's
+Image published. The Delivery Pipeline of [app-verified](https://github.com/chain-of-trust-lab/app-verified) and
+[app-peer](https://github.com/chain-of-trust-lab/app-peer) waits for it in Authorize deployment by gatekeeper, for up to 4 hours.
 gatekeeper-attestor offers the credential to the repository agent and waits for its decision: the agent's
 [repository-controller](https://github.com/chain-of-trust-lab/repository-controller) decides whether to accept it. The
 credentials follow [provenance/v1](https://chain-of-trust-lab.github.io/contexts/provenance/v1).
@@ -17,8 +17,8 @@ gatekeeper-attestor asks the repository agent for the run's Image published cred
 credential to the Gatekeeper only while it is the run's last credential. Before it approves, it checks the following:
 
 1. ACA-Py verified the presentation, and the repository agent signed it.
-2. The presentation holds exactly one Image published credential. That credential is of this run, is about a
-   `DeployableImage` and is for the step `publish-image`.
+2. The presentation holds exactly one Image published credential. That credential is of this run, is about an
+   `Image` and is the step Image published, issued by the job `publish_image`.
 3. The credential's issuer signed it.
 4. The presentation holds the Chain of Authority behind that issuer. Each of these role credentials is signed by its
    issuer:
@@ -27,7 +27,7 @@ credential to the Gatekeeper only while it is the run's last credential. Before 
    - the issuer's Publisher role credential from the repository agent, with the repository as its scope.
 5. The credential's location is the image by its digest.
 
-Image approved names the same image. It links to Image published by that credential's id and its RFC 8785 digest, also
+Deployment authorized names the same image. It links to Image published by that credential's id and its RFC 8785 digest, also
 called the JCS digest.
 
 ## Usage

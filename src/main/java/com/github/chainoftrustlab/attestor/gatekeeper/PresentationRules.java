@@ -13,7 +13,7 @@ import java.util.List;
 record PresentationRules(Did custodian, String organization, PipelineRun run, String repository) {
     private static final String SIGNER_SEPARATOR = "#";
     private static final String TAG = ":[A-Za-z0-9_.-]+$";
-    private static final String IMAGE = "DeployableImage";
+    private static final String IMAGE = "Image";
     private static final String NO_SCOPE = "";
 
     private static final String NOT_VERIFIED = "ACA-Py did not verify the presentation (verified: %s)";
@@ -23,7 +23,8 @@ record PresentationRules(Did custodian, String organization, PipelineRun run, St
     private static final String NOT_OF_TYPE = "the credential is not a %s: %s";
     private static final String OTHER_RUN = "the credential names another pipeline run: %s, this run is %s";
     private static final String OTHER_ARTIFACT = "the credential is about a %s, not a %s";
-    private static final String OTHER_STEP = "the credential records the step %s, not %s";
+    private static final String OTHER_STEP = "the credential is the step %s, not %s";
+    private static final String OTHER_JOB = "the credential was issued by the job %s, not by %s";
     private static final String NOT_FROM_ISSUER = "the credential is signed by %s, not by its issuer %s";
     private static final String NO_CUSTODIAN = "the presentation holds no %s role credential from %s for the repository agent %s with scope %s";
     private static final String NO_ORGANIZATION_ROLE = "the presentation holds no %s role credential from the organization %s for %s without scope";
@@ -46,9 +47,11 @@ record PresentationRules(Did custodian, String organization, PipelineRun run, St
         var credential = provenance.getFirst();
         var types = Json.texts(credential.path("type"));
         var subject = credential.path("credentialSubject");
-        var pipelineRun = subject.path("pipelineRun");
-        var artifactType = subject.path("type").asText();
-        var step = subject.path("step").asText();
+        var pipeline = subject.path("pipeline");
+        var artifact = subject.path("artifact");
+        var artifactType = artifact.path("type").asText();
+        var step = subject.path("name").asText();
+        var job = pipeline.at("/job/id").asText();
         var issuer = Json.idOf(credential.path("issuer"));
         var credentialSigner = signer(credential);
         var role = type.role().term();
@@ -56,15 +59,16 @@ record PresentationRules(Did custodian, String organization, PipelineRun run, St
         var hasCustodian = holds(roles, organization, custodian.sov(), custodianRole, repository);
         var hasOrganizationRole = holds(roles, organization, issuer, role, NO_SCOPE);
         var hasRepositoryRole = holds(roles, custodian.sov(), issuer, role, repository);
-        var location = subject.path("location").asText();
-        var image = subject.path("name").asText().replaceFirst(TAG, "");
-        var byDigest = "%s@%s".formatted(image, subject.path("digest").asText());
+        var location = artifact.path("location").asText();
+        var image = artifact.path("id").asText().replaceFirst(TAG, "");
+        var byDigest = "%s@%s".formatted(image, artifact.path("digest").asText());
 
         new Check()
                 .that(types.contains(type.term()), NOT_OF_TYPE.formatted(type.term(), types))
-                .that(pipelineRun.equals(run.json()), OTHER_RUN.formatted(pipelineRun, run.json()))
+                .that(run.sameRunAs(pipeline), OTHER_RUN.formatted(pipeline.path("location").asText(), run.location()))
                 .that(artifactType.equals(IMAGE), OTHER_ARTIFACT.formatted(artifactType, IMAGE))
-                .that(step.equals(type.step()), OTHER_STEP.formatted(step, type.step()))
+                .that(step.equals(type.label()), OTHER_STEP.formatted(step, type.label()))
+                .that(job.equals(type.jobId()), OTHER_JOB.formatted(job, type.jobId()))
                 .that(credentialSigner.equals(issuer), NOT_FROM_ISSUER.formatted(credentialSigner, issuer))
                 .that(hasCustodian, NO_CUSTODIAN.formatted(custodianRole, organization, custodian.sov(), repository))
                 .that(hasOrganizationRole, NO_ORGANIZATION_ROLE.formatted(role, organization, issuer))

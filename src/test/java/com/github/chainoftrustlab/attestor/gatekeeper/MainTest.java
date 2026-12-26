@@ -29,7 +29,7 @@ class MainTest {
         stub.close();
     }
 
-    @DisplayName("T1. GIVEN a published image of the run, WHEN approve, THEN the gatekeeper's agent checks it and offers Image approved")
+    @DisplayName("T1. GIVEN a published image of the run, WHEN approve, THEN the gatekeeper's agent checks it and offers Deployment authorized")
     @Test
     void test1() {
         // given
@@ -41,13 +41,13 @@ class MainTest {
         stub.on("gatekeeper", "GET", "/present-proof-2.0/records/p1", Reply.ok("{\"state\": \"presentation-received\"}"));
         var verified = Examples.verifiedRecord(presentation, "true");
         stub.on("gatekeeper", "POST", "/present-proof-2.0/records/p1/verify-presentation", Reply.ok(verified.toString()));
-        issues("gatekeeper", Examples.imageApproved());
+        issues("gatekeeper", Examples.deploymentAuthorized());
 
         // when
         var actual = Main.run(stub.context(Command.APPROVE, "gatekeeper.verified").config(), stub.time());
 
         // then
-        then(actual.credential()).isEqualTo(Examples.imageApproved());
+        then(actual.credential()).isEqualTo(Examples.deploymentAuthorized());
         var offered = Data.parse(stub.call("gatekeeper", "POST", SEND_OFFER).body());
         then(offered.at("/filter/ld_proof/credential/credentialSubject/previousCredential/id").asText()).isEqualTo(published.path("id").asText());
     }
@@ -76,8 +76,8 @@ class MainTest {
     }
 
     private static ObjectNode ofThisRun(ObjectNode credential) {
-        var pipelineRun = (ObjectNode) credential.at("/credentialSubject/pipelineRun");
-        pipelineRun.put("workflowDigest", Sha256.digest(WORKFLOW));
+        var workflow = (ObjectNode) credential.at("/credentialSubject/pipeline/workflow");
+        workflow.put("digest", Sha256.digest(WORKFLOW));
         return credential;
     }
 }

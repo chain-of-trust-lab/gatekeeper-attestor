@@ -26,11 +26,11 @@ class ApprovalTest {
         stub.close();
     }
 
-    @DisplayName("T1. GIVEN the checked Image published example, WHEN run, THEN offers an Image approved like the example, linked by its digest")
+    @DisplayName("T1. GIVEN the checked Image published example, WHEN run, THEN offers a Deployment authorized like the example, linked by its digest")
     @Test
     void test1() {
         // given
-        var signed = Examples.imageApproved();
+        var signed = Examples.deploymentAuthorized();
         stub.on("gatekeeper", "POST", "/issue-credential-2.0/send-offer", Reply.ok("{\"cred_ex_id\": \"x1\"}"));
         stub.on("gatekeeper", "GET", "/issue-credential-2.0/records/x1", Reply.ok(obj("cred_ex_record", obj(
                 "state", "done",

@@ -21,8 +21,8 @@ enum PresentationRequest {
     PresExRecord run(Progress.Started started, CredentialType type, PipelineRun run) {
         var agent = started.self().agent();
         var custodian = started.custodian();
-        System.out.printf("requesting the %s of %s from the repository agent %s%n", type.term(), run.id(), custodian.did().sov());
-        var presExId = agent.presentProof().sendRequest(request(custodian.connectionId(), type, run.id())).presExId();
+        System.out.printf("requesting the %s of %s from the repository agent %s%n", type.term(), run.location(), custodian.did().sov());
+        var presExId = agent.presentProof().sendRequest(request(custodian.connectionId(), type, run.location())).presExId();
 
         var record = new AtomicReference<PresExRecord>();
         var exchange = started.context().exchange();
@@ -33,11 +33,11 @@ enum PresentationRequest {
 
         if (!answered) {
             agent.presentProof().delete(presExId);
-            throw PresentationFail.ofNoPresentation(type.term(), run.id(), "no answer within %ds".formatted(exchange.timeoutSeconds()));
+            throw PresentationFail.ofNoPresentation(type.term(), run.location(), "no answer within %ds".formatted(exchange.timeoutSeconds()));
         }
 
         if (record.get().state().equals("abandoned")) {
-            throw PresentationFail.ofNoPresentation(type.term(), run.id(), record.get().rejection());
+            throw PresentationFail.ofNoPresentation(type.term(), run.location(), record.get().rejection());
         }
 
         return agent.presentProof().verifyPresentation(presExId);
@@ -50,7 +50,7 @@ enum PresentationRequest {
                 "id", "provenance",
                 "schema", arr(obj("uri", type.schemaUri())),
                 "constraints", obj("fields", arr(obj(
-                        "path", arr("$.credentialSubject.pipelineRun.id"),
+                        "path", arr("$.credentialSubject.pipeline.location"),
                         "filter", obj("type", "string", "const", runId)
                 )))
         );
