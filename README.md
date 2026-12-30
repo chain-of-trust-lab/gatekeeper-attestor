@@ -6,7 +6,7 @@ concept, not production.
 
 Deployment authorized authorizes the deployment of the run's image to Production, after the Gatekeeper checks the run's
 Image published. The Delivery Pipeline of [app-verified](https://github.com/chain-of-trust-lab/app-verified) and
-[app-peer](https://github.com/chain-of-trust-lab/app-peer) waits for it in Authorize deployment by gatekeeper, for up to 4 hours.
+[app-peer](https://github.com/chain-of-trust-lab/app-peer) waits for it in Authorize deployment by gatekeeper, for up to 5 minutes.
 gatekeeper-attestor offers the credential to the repository agent and waits for its decision: the agent's
 [repository-controller](https://github.com/chain-of-trust-lab/repository-controller) decides whether to accept it. The
 credentials follow [provenance/v1](https://chain-of-trust-lab.github.io/contexts/provenance/v1).
